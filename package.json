@@ -1,0 +1,1 @@
+{ "name": "jwt-inspector", "version": "1.0.0", "private": true, "description": "Browser JWT decoder with expiry checks and HMAC verify/sign", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
