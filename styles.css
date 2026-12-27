@@ -100,3 +100,9 @@ pre{white-space:pre-wrap;word-break:break-word;background:rgba(127,127,127,.08);
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:760px){.cols{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:.25rem .4rem;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top;word-break:break-word}
 .badge{display:inline-block;padding:.15rem .6rem;border-radius:1rem;font-weight:700}.valid{background:rgba(46,139,87,.2)}.expired,.bad{background:rgba(192,57,43,.2)}.warning,.not-yet{background:rgba(243,156,18,.25)}
+
+/* v3 features */
+.warn { margin: .4rem 0; padding-left: 1.1rem; color: var(--err); font-size: .9rem; }
+.warn:empty { display: none; }
+#expect { list-style: none; padding: 0; }
+#pubkey { min-height: 8rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }

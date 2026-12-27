@@ -22,17 +22,36 @@
   <div class="tok" id="colored" aria-hidden="true"></div>
   <p><span class="badge" id="status"></span></p>
   <ul id="notes"></ul>
+  <p class="note" id="countdown" aria-live="off"></p>
+  <ul class="warn" id="privacy"></ul>
 </section>
 <section class="card cols">
   <div><h2>Header</h2><pre id="header"></pre></div>
   <div><h2>Payload</h2><pre id="payload"></pre></div>
 </section>
-<section class="card"><h2>Claims</h2><table><tbody id="claims"></tbody></table></section>
+<section class="card"><h2>Claims</h2><table><tbody id="claims"></tbody></table>
+  <div class="row"><button type="button" id="copyPayload">Copy payload JSON</button></div>
+  <h3>Check against what you expect</h3>
+  <div class="row">
+    <label class="field">Expected issuer (iss)<input id="wantIss" spellcheck="false" placeholder="https://auth.example.com"></label>
+    <label class="field">Expected audience (aud)<input id="wantAud" spellcheck="false" placeholder="my-api"></label>
+    <label class="field">Clock leeway (seconds)<input id="leeway" type="number" min="0" max="3600" value="0"></label>
+  </div>
+  <ul id="expect"></ul>
+</section>
 <section class="card">
   <h2>Check the signature (HMAC)</h2>
   <div class="row"><label class="field">Secret<input id="secret" type="password" autocomplete="off" spellcheck="false"></label><button class="primary" id="verify" type="button">Verify</button></div>
+  <p class="note" id="advice"></p>
   <p id="vres" aria-live="polite"></p>
-  <p class="note">RS256/ES256 tokens need the public key; this page checks HMAC (HS256, HS384, HS512) only. Do not paste production secrets on shared computers.</p>
+  <p class="note">For HS256, HS384 and HS512. Do not paste production secrets on shared computers.</p>
+</section>
+<section class="card">
+  <h2>Check the signature (public key)</h2>
+  <label class="field">Public key: PEM (-----BEGIN PUBLIC KEY-----), a JWK, or a whole JWKS<textarea id="pubkey" spellcheck="false" placeholder='{"keys":[...]} or -----BEGIN PUBLIC KEY-----'></textarea></label>
+  <div class="row"><button class="primary" id="verifyPub" type="button">Verify</button></div>
+  <p id="pres" aria-live="polite"></p>
+  <p class="note">For RS256/384/512, PS256/384/512 and ES256/384/512. With a JWKS, the key whose kid matches the token header is used. Copy the JWKS from your provider's /.well-known/jwks.json page yourself; this page never fetches anything.</p>
 </section>
 <section class="card">
   <h2>Make a test token</h2>
