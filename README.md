@@ -37,4 +37,4 @@ Decoding is not verifying: anyone can read a JWT's payload. Don't trust claims u
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
